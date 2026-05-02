@@ -15,7 +15,7 @@ docker compose up -d
 
 ## 核心特性
 
-- **三层架构**：Kernel (PluginBus) → Services (LLM/Scheduler) → Plugins (14个)
+- **三层架构**：Kernel (PluginBus) → Services (LLM/Scheduler) → Plugins (15个)
 - **多轮工具调用**：LLM 可调用 web_search、send_sticker、lookup_cards 等工具
 - **群聊智能调度**：debounce + batch 双模式，@消息优先
 - **表情包系统**：SHA256 去重存储，LLM 可按场景匹配发送
@@ -37,4 +37,4 @@ docker compose up -d
 
 ## 版本
 
-当前版本：**v1.0.4** | [Release Notes](https://github.com/kragcola/omubot/releases/tag/v1.0.4)
+当前版本：**v1.1.0** | [Release Notes](https://github.com/kragcola/omubot/releases)
