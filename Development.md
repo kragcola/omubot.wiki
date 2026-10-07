@@ -1,6 +1,6 @@
 # 开发与检查
 
-本页适用于新版独立源码，公开仓库当前仍为旧版。不能用旧 checkout 执行下面的新入口来认定新版门禁通过。
+本页适用于公开新版源码快照。包含运行与构建输入及必要检查；完整开发测试、内部治理文档与审计记录仍在开发仓库，未上传。不要用旧实现的命令和 CI 验新版。
 
 ## 代码原则
 
@@ -10,18 +10,23 @@
 
 新能力先找对应旧立项、修订与验收目标，再在当前三层实现。旧文档是行为参考，不能自动授予部署或外部操作权限。保留已有 WIP，不为方便测试而 reset、clean 或 stash 用户工作。
 
-## 适用检查
+## 公开快照的检查
 
 ```sh
-uv run ruff check src tests scripts/dev/check-boundaries.py
+uv sync --locked --python 3.12
+uv run ruff check src scripts/dev
 uv run pyright
-uv run pytest -q
-python3 scripts/dev/check-boundaries.py
-python3 scripts/dev/verify-inheritance.py
-python3 scripts/dev/sync-omubot-skills.py
+uv run python scripts/dev/check-boundaries.py
+uv run python scripts/dev/demo-loop.py
+uv build --out-dir .cache/dist
+uv run python scripts/dev/check-package.py .cache/dist
 ```
 
-按变更先运行受影响的有意义检查，阶段交付运行适用完整门禁。没有新变更或失败，不重复全量测试。前端改动还需相应类型、状态与生产构建检查。
+前端源码修改后先运行 `npm --prefix web ci` 和 `npm --prefix web run build`；生产静态资源必须齐全。已提供 Web 合同导出与状态检查脚本。
+
+完整开发仓库另有 Python pytest 回归、前端检查、继承与技能镜像门禁；本次没有上传完整 `tests/` 和内部资料，因此不能在公开快照复现那组全量数量。Status 中的 2445 是本地已验证记录，不能替换为公开 CI 通过。
+
+按变更运行受影响的有意义检查，阶段交付运行适用完整门禁。没有新变更或失败，不重复全量测试。
 
 ## 发行与验收
 
@@ -31,6 +36,6 @@ python3 scripts/dev/sync-omubot-skills.py
 
 ## 文档维护
 
-本地 `docs/wiki/` 是新版 Wiki 的维护源，`Home` 为首页，`_Sidebar` 为导航。正文使用同目录 `.md` 链接；发布到 GitHub Wiki 时转为页名链接。README 使用公开 Wiki 地址。
+`docs/wiki/` 是新版 Wiki 的维护源，`Home` 为首页，`_Sidebar` 为导航。正文使用同目录 `.md` 链接；发布到 GitHub Wiki 时转为页名链接。README 使用公开 Wiki 地址。
 
 文档只陈述对应范围的事实，状态集中更新 Status。Wiki 发布使用独立文档提交，核对上传路径白名单，不携带开发 WIP。旧页通过 Git 历史保留，维护日志记录实际发布与回滚定位。

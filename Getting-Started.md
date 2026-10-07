@@ -1,12 +1,19 @@
 # 开始使用
 
-**目前只发布新版文档。** `kragcola/omubot` 的代码仍是旧版；下面的命令仅适用于已经取得新版重构源码的独立目录，不是公开仓库当前的安装流程。
+**新版源码已公开。** `kragcola/omubot` 的 `main` 对应当前受控运行候选，不包含个人实例与登录资料。可先离线验证；源码公开不表示生产验收通过。
 
 ## 离线准备
 
 新版锁定 Python 3.12（当前包要求 `>=3.12,<3.13`），使用 uv 管理依赖。Node / npm 用于构建管理端；构建完成后的 Python 发行包运行时不需要常驻 Node 服务。
 
-在新版源码目录中：
+获取 `main` 并进入独立目录：
+
+```sh
+git clone https://github.com/kragcola/omubot.git
+cd omubot
+```
+
+公开源码已包含预构建静态资源。直接运行下面的 uv / demo 命令即可离线验证；只有修改前端或核重新构建时需要 npm 两步：
 
 ```sh
 uv sync --locked --python 3.12
@@ -34,4 +41,4 @@ uv run omubot-new --instance instances/demo
 
 账号在线、OneBot 可达、模型可用、功能启用、动作获准和收件人实际收到，需要分别检查。不要在现有已登录 NapCat 上套用旧项目的 Compose 启停命令。当前受控测试要求所有已有 NapCat 保持运行。
 
-新版公开源码及平台安装验收未完成前，不提供一键生产部署承诺。继续阅读 [Deployment](Deployment) 和 [Status](Status)。
+平台安装与第三阶段验收尚未完成，不提供一键生产部署承诺。继续阅读 [Deployment](Deployment) 和 [Status](Status)。
